@@ -1,0 +1,24 @@
+{
+  "name": "winterseeds",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Winter Seeds — a vanilla SMP roleplay server. Story, Reveal, Chronicles and Join.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/prod-server.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@fontsource/press-start-2p": "^5.1.0",
+    "@fontsource/spectral": "^5.1.0",
+    "@fontsource/ibm-plex-mono": "^5.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.3.5"
+  }
+}

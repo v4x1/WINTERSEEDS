@@ -1,0 +1,17 @@
+# dependencies & build output
+node_modules/
+dist/
+
+# local environment — NEVER commit secrets
+.env
+.env.local
+
+# one-time code provisioning (plaintext codes — NEVER commit)
+.seed-codes
+
+# local backend data (salt, hashes, sessions — NEVER commit)
+.data/
+
+# os / logs
+.DS_Store
+*.log
