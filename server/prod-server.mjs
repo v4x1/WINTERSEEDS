@@ -36,9 +36,28 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+// Sensitive paths that must never be served over HTTP — not even the SPA
+// shell. Kept in one place so the contract is auditable.
+const SENSITIVE_PATHS = [
+  /^\/content(\/|$)/,
+  /^\/server(\/|$)/,
+  /^\/scripts(\/|$)/,
+  /^\/\.env/,
+  /^\/\.git(\/|$)/,
+  /^\/\.seed-codes(\.|$)/,
+  /^\/\.data(\/|$)/,
+  /^\/package\.json$/,
+  /^\/vite\.config\.mjs$/,
+];
+
 async function serveStatic(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const path = decodeURIComponent(url.pathname);
+
+  if (SENSITIVE_PATHS.some((re) => re.test(path))) {
+    res.statusCode = 404;
+    return res.end('Not found');
+  }
 
   // Prevent path traversal and serve the file only from dist/.
   const safePath = normalize(path).replace(/^([.][.][/\\])+/, '').replace(/^\/+/, '');

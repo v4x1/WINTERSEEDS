@@ -63,11 +63,39 @@ Version lives next to it — keep them in step.
 
 ### Logo
 
-The supplied logo is **not** present in this repo. The site references
-`SITE_CONFIG.logo.src` (currently `/assets/winter-seeds-logo.png`). Until the
-real file is dropped in, the site renders a clearly-labeled pixel wordmark so
-the header never looks broken. Drop the supplied logo at that path — do not
-crop, stretch or redesign it.
+The supplied logo is artwork-as-is — the site renders it **unmodified**
+through `SITE_CONFIG.logo.src` (currently `/assets/brand/winter-seeds-logo.png`).
+Never crop, stretch, rotate or redesign the artwork — replace the file or
+the path to swap in a newer original. The website name ("Winter Seeds") is
+still displayed as text wherever the site needs it (page titles, footer,
+nav aria labels). A pixel-styled fallback only renders if the artwork itself
+cannot load.
+
+### Player skins — one editable map
+
+Each code-having player gets a full-body, blocky 3D Minecraft character beside
+their personal reveal story. One editable file ties the story roster to the
+skin artwork:
+
+**[`src/config/skins.js`](src/config/skins.js)** (`PLAYER_SKINS`) — one line per
+player: `file: '/assets/skins/<player>.png'`, or `file: null` to show a
+tasteful silhouette until the artwork is supplied. Drop the PNG into
+`public/assets/skins/` and set its `file` — the model appears with no other
+changes. Only the supplied PNGs are ever used — skins are never invented,
+re-drawn or re-colored (and Gold's cameo uses the same rule).
+
+- Code-having players (**Murad, Vax, Pedro, Ishaq, Khaled, Sky, Yunus, Aboodi**)
+  get reveals — their skin renders only after the code is claimed. Until a
+  skin is supplied, the reveal shows a tasteful silhouette.
+- **Gold** is a supporting character: his skin appears only as a supporting
+  cameo on the public Story page, never as a reveal model.
+- Ahmed AD stays codeless and silhouette-free — he never appears on the site.
+
+The 3D characters are built with
+[`minecraft-skin-viewer`](https://www.npmjs.com/package/minecraft-skin-viewer)
+(dynamically imported, so the main bundle stays light). Subtle idle movement
+and optional gentle drag-to-rotate are built in; reduced-motion mode keeps the
+models still. No models are rendered before their reveal is unlocked.
 
 ---
 
@@ -131,9 +159,13 @@ e.g. via the SQL editor.
 ```
 content/winter-seeds.content.mjs   # all story text — the one editable module
 src/config/site.js                 # the one editable site configuration
+src/config/skins.js                # the one editable skin map (player → skin file)
 src/                               # frontend (Vite + React)
 src/pages/                         # Story · Reveal · Chronicles · Join
 src/lib/                           # router, motion, markup, API client
+src/ui/                            # Layout, Logo, MinecraftModel, SnowCanvas
+public/assets/brand/               # supplied logo artwork (shown as-is)
+public/assets/skins/               # supplied player skins (only where supplied)
 server/api.mjs                     # /api handler (never shipped to the browser)
 server/storage/                    # local + Supabase storage backends
 server/prod-server.mjs             # production server (dist/ + /api)
@@ -145,7 +177,7 @@ scripts/seed-local.mjs             # code seeding (hashes only)
 | Path | Page |
 | --- | --- |
 | `/` | Story — public story + CTAs to Reveal & Join |
-| `/reveal` | Reveal — code → suspense → private story |
+| `/reveal` | Reveal — code → suspense → private story (with the player's 3D model beside it) |
 | `/chronicles` | Chronicles — empty state (nothing invented) |
 | `/join` | Join — type, version, address (copy when set) |
 

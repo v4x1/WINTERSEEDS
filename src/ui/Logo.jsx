@@ -2,13 +2,16 @@ import React from 'react';
 import { SITE_CONFIG } from '../config/site.js';
 
 /**
- * The site logo with a clearly-named, easy-to-replace asset reference.
+ * The site logo.
  *
- * The supplied logo was not found in this repo (it is not committed). The
- * component tries `SITE_CONFIG.logo.src` first; if it fails to load, it
- * falls back to a pixel-styled wordmark so the site still looks finished
- * and intentional. Drop the real logo at that path (do NOT crop, stretch,
- * or redesign it) and the image takes over automatically.
+ * The supplied artwork (public/assets/brand/winter-seeds-logo.png) IS the
+ * brand — shown as-is, never cropped, stretched, rotated, or redesigned.
+ * `SITE_CONFIG.logo.src` points at it; replace that file or that path to
+ * swap in a newer original.
+ *
+ * The typed wordmark fallback only renders if the artwork itself cannot be
+ * loaded (e.g. a missing file), so the site still looks finished. In that
+ * path the name appears as text and the artwork is left untouched.
  */
 export function Logo({ className = '' }) {
   const [failed, setFailed] = React.useState(false);
@@ -26,7 +29,8 @@ export function Logo({ className = '' }) {
     <span className={`logo-wrapper ${className}`}>
       <img
         src={src}
-        alt={SITE_CONFIG.logo.alt}
+        alt=""
+        role="presentation"
         className="site-logo"
         onError={() => setFailed(true)}
         loading="eager"

@@ -3,6 +3,8 @@ import { Link } from '../lib/router.jsx';
 import { renderMarkup } from '../lib/markup.jsx';
 import { claimCode, fetchSessionStory } from '../lib/story.js';
 import { useReducedMotion } from '../lib/motion.js';
+import { MinecraftModel } from '../ui/MinecraftModel.jsx';
+import { skinFor } from '../config/skins.js';
 
 const SUSPENSE_STAGES = [
   'The Seed is listening…',
@@ -224,7 +226,16 @@ export function RevealPage() {
 
         {/* Story */}
         {phase === 'story' && story ? (
-          <article className="story-card" aria-labelledby="reveal-story-title" aria-live="polite">
+          <div className="reveal-layout">
+            <div className="reveal-model">
+              <MinecraftModel
+                file={skinFor(story.slug).file}
+                name={story.name}
+                reduced={reduced}
+                className="reveal-model-skin"
+              />
+            </div>
+            <article className="story-card" aria-labelledby="reveal-story-title" aria-live="polite">
             <header className="story-card-header">
               <p className="story-kicker">Revealed</p>
               <h2 className="story-name" id="reveal-story-title">
@@ -249,7 +260,8 @@ export function RevealPage() {
                 This page is bound to this browser. Refresh anytime — the door stays open.
               </p>
             </footer>
-          </article>
+            </article>
+          </div>
         ) : null}
       </div>
 

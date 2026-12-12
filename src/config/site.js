@@ -11,19 +11,21 @@
  *                      page automatically shows a "coming soon" placeholder
  *                      with a disabled copy button while this is empty, and
  *                      the address with a live copy button once it is set.
- *   logo.src         — the supplied Winter Seeds logo. The repo currently ships
- *                      no logo file; the component falls back to a pixel-styled
- *                      wordmark until you drop the logo at that path. Replace
- *                      it with the original asset — never crop, stretch, or
- *                      redesign it.
+ *   logo.src         — the supplied Winter Seeds logo artwork. The artwork is
+ *                      shown as-is: never crop, stretch, rotate, or redesign
+ *                      it. Replace this path when a better original is
+ *                      supplied. The website name is still displayed as text
+ *                      wherever the site needs it (headings, footer, nav).
  */
 
 export const SITE_CONFIG = {
   name: 'Winter Seeds',
   tagline: 'A vanilla SMP roleplay server.',
   logo: {
-    // Replace with the supplied logo (do not crop/stretch it — it is shown as-is).
-    src: '/assets/winter-seeds-logo.png',
+    // The supplied logo artwork (do not crop, stretch, or redesign it).
+    src: '/assets/brand/winter-seeds-logo.png',
+    // The glow-tinted variant of the same artwork — available for hero use.
+    glow: '/assets/brand/winter-seeds-logo-glow.png',
     alt: 'Winter Seeds logo',
   },
   server: {
