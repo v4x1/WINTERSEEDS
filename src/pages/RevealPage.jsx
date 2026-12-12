@@ -5,6 +5,7 @@ import { claimCode, fetchSessionStory } from '../lib/story.js';
 import { useReducedMotion } from '../lib/motion.js';
 import { MinecraftModel } from '../ui/MinecraftModel.jsx';
 import { skinFor } from '../config/skins.js';
+import { assetUrl } from '../lib/assets.js';
 
 const SUSPENSE_STAGES = [
   'The Seed is listening…',
@@ -139,7 +140,7 @@ export function RevealPage() {
         <div className="reveal-emblem-wrap" data-phase={phase} aria-hidden="true">
           <img
             className="reveal-emblem"
-            src="/assets/seed-emblem.png"
+            src={assetUrl('assets/seed-emblem.png')}
             alt=""
             aria-hidden="true"
             loading="eager"
@@ -229,7 +230,7 @@ export function RevealPage() {
           <div className="reveal-layout">
             <div className="reveal-model">
               <MinecraftModel
-                file={skinFor(story.slug).file}
+                file={assetUrl(skinFor(story.slug).file)}
                 name={story.name}
                 reduced={reduced}
                 className="reveal-model-skin"

@@ -1,6 +1,6 @@
 import React from 'react';
 import { initReducedMotion } from './lib/motion.js';
-import { useRoute, routes, titleFor } from './lib/router.jsx';
+import { useRoute, routes, titleFor, currentPath } from './lib/router.jsx';
 import { Layout } from './ui/Layout.jsx';
 import { StoryPage } from './pages/StoryPage.jsx';
 import { RevealPage } from './pages/RevealPage.jsx';
@@ -17,7 +17,7 @@ const PAGES = {
 export function App() {
   React.useEffect(() => {
     initReducedMotion();
-    document.title = titleFor(window.location.pathname.replace(/\/+$/, '') || '/');
+    document.title = titleFor(currentPath());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

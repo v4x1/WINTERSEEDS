@@ -1,8 +1,14 @@
 /**
  * A deliberately tiny history router (4 routes). No third-party router —
  * the site stays honest and small.
+ *
+ * Base-aware: the deployed site may live under a subpath (e.g. GitHub Pages
+ * project sites at /<repo>/), so all paths are computed relative to
+ * Vite's injected BASE_URL ('/' for local dev).
  */
 import React from 'react';
+
+export const BASE = import.meta.env.BASE_URL ?? '/';
 
 export const routes = [
   { path: '/', name: 'Story', title: 'Winter Seeds — The Story' },
@@ -12,14 +18,20 @@ export const routes = [
 ];
 
 export function currentPath() {
-  const p = window.location.pathname.replace(/\/+$/, '') || '/';
+  let p = window.location.pathname;
+  if (BASE !== '/' && p.startsWith(BASE.replace(/\/+$/, ''))) {
+    p = p.slice(BASE.replace(/\/+$/, '').length) || '/';
+  }
+  p = p.replace(/\/+$/, '') || '/';
   return routes.some((r) => r.path === p) ? p : '/';
 }
 
 export function navigate(to) {
   const current = currentPath();
   if (to === current) return;
-  window.history.pushState({}, '', to);
+  const base = BASE === '/' ? '' : BASE.replace(/\/+$/, '');
+  const target = (base || '') + to;
+  window.history.pushState({}, '', target);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
@@ -49,12 +61,17 @@ export function isActive(path, routePath) {
   return routePath === '/' ? path === '/' : path === routePath || path.startsWith(routePath + '/');
 }
 
+export function toHref(to) {
+  const base = BASE === '/' ? '' : BASE.replace(/\/+$/, '');
+  return (base || '') + to;
+}
+
 export function Link({ to, className, ariaCurrent, children, ...rest }) {
   const path = useRoute();
   const active = isActive(path, to);
   return (
     <a
-      href={to}
+      href={toHref(to)}
       className={className}
       aria-current={ariaCurrent === undefined ? (active ? 'page' : undefined) : ariaCurrent}
       data-active={active || undefined}

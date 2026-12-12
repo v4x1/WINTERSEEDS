@@ -5,8 +5,8 @@
   "description": "Winter Seeds — a vanilla SMP roleplay server. Story, Reveal, Chronicles and Join.",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/bake-public-story.mjs && vite",
+    "build": "node scripts/bake-public-story.mjs && vite build",
     "start": "node server/prod-server.mjs",
     "preview": "vite preview"
   },

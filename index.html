@@ -6,6 +6,20 @@
     <meta name="description" content="Winter Seeds — a vanilla SMP roleplay server. The shared story of the First Seed — and the war it woke." />
     <meta name="theme-color" content="#060c16" />
     <title>Winter Seeds — The Green Legend</title>
+    <script>
+      // SPA restore: on static hosts, 404.html stashes the requested URL in
+      // sessionStorage and redirects to the app root. Restore the real path
+      // before the app boots so path-based routing works on a fresh load.
+      (function () {
+        try {
+          var p = sessionStorage.getItem('winterseeds.redirect');
+          if (p) {
+            sessionStorage.removeItem('winterseeds.redirect');
+            history.replaceState(null, '', p);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/assets/seed-emblem.png" />
   </head>
   <body>

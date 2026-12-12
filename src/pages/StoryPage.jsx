@@ -4,6 +4,7 @@ import { fetchPublicStory } from '../lib/story.js';
 import { renderMarkup } from '../lib/markup.jsx';
 import { SITE_CONFIG } from '../config/site.js';
 import { skinFor } from '../config/skins.js';
+import { assetUrl } from '../lib/assets.js';
 import { MinecraftModel } from '../ui/MinecraftModel.jsx';
 import { useReducedMotion } from '../lib/motion.js';
 
@@ -26,6 +27,7 @@ export function StoryPage() {
   }, [load]);
 
   const cameo = skinFor('gold');
+  const cameoFile = assetUrl(cameo.file);
 
   return (
     <article className="story-page">
@@ -53,7 +55,7 @@ export function StoryPage() {
           <p className="hero-kicker">A vanilla SMP roleplay server</p>
           <h1 className="sr-only">Winter Seeds</h1>
           <img
-            src={SITE_CONFIG.logo.src}
+            src={assetUrl(SITE_CONFIG.logo.src)}
             alt=""
             role="presentation"
             className="hero-logo"
@@ -125,7 +127,7 @@ export function StoryPage() {
         <div className="supporting-panel">
             <div className="supporting-figure">
               <MinecraftModel
-                file={cameo.file}
+                file={cameoFile}
                 name="Gold"
                 reduced={reduced}
                 lazy
