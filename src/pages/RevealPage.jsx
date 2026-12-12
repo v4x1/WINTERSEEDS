@@ -130,7 +130,7 @@ export function RevealPage() {
         <p className="reveal-kicker">The Reveal</p>
         <h1 className="reveal-title">Open your private page</h1>
         <p className="reveal-sub">
-          Each of the valley\u2019s players carries a one-time code. Enter it to open the page
+          Each of the valley’s players carries a one-time code. Enter it to open the page
           written for you before the war ended.
         </p>
       </header>
