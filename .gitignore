@@ -9,6 +9,9 @@ dist/
 # one-time code provisioning (plaintext codes — NEVER commit)
 .seed-codes
 
+# generated at build time by scripts/bake-public-story.mjs — never commit
+src/lib/baked-public-story.js
+
 # local backend data (salt, hashes, sessions — NEVER commit)
 .data/
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { SITE_CONFIG } from '../config/site.js';
+import { assetUrl } from '../lib/assets.js';
 
 /**
  * The site logo.
@@ -15,7 +16,7 @@ import { SITE_CONFIG } from '../config/site.js';
  */
 export function Logo({ className = '' }) {
   const [failed, setFailed] = React.useState(false);
-  const src = SITE_CONFIG.logo.src;
+  const src = assetUrl(SITE_CONFIG.logo.src);
 
   if (failed) {
     return (
