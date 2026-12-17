@@ -1,0 +1,32 @@
+{
+	"required": true,
+	"package": "dev.diorama.mixin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+		"BiomeManagerAccessor",
+		"ChunkAccessMixin",
+		"ChunkMapInvoker"
+	],
+	"client": [
+		"BossBarMixin",
+		"ChatComponentMixin",
+		"ChatListenerMixin",
+		"ClientChunkCacheMixin",
+		"ClientPacketListenerMixin",
+		"CustomPayloadMixin",
+		"CustomPayloadPacketMixin",
+		"DeathPacketMixin",
+		"EffectIconsMixin",
+		"FtbChunksUpdateMixin",
+		"GameRendererMixin",
+		"GuiGraphicsMixin",
+		"LevelChunkMixin",
+		"PufferfishRendererAccessor",
+		"RealmsServerMixin",
+		"SpriteContentsMixin",
+		"TropicalFishRendererAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
